@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Virtual Space: bingkai ruang berisi app, jam, lokasi, dan WiFi -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- bingkai ruang -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4" android:fillColor="#00000000"
+        android:pathData="M40,30H68A10,10 0 0 1 78,40V68A10,10 0 0 1 68,78H40A10,10 0 0 1 30,68V40A10,10 0 0 1 40,30Z" />
+    <!-- tile app -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M39,36H48A3,3 0 0 1 51,39V48A3,3 0 0 1 48,51H39A3,3 0 0 1 36,48V39A3,3 0 0 1 39,36Z" />
+    <!-- jam -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.2" android:fillColor="#00000000"
+        android:pathData="M64.5,37A6.5,6.5 0 1 1 64.49,37Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000" android:pathData="M64.5,40.2V43.5H67.4" />
+    <!-- pin lokasi -->
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+        android:pathData="M43.5,72C43.5,72 37.5,66 37.5,62.5A6,6 0 0 1 49.5,62.5C49.5,66 43.5,72 43.5,72ZM43.5,60.3A2.2,2.2 0 1 0 43.51,60.3Z" />
+    <!-- wifi -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.2" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M58.5,64A8.5,8.5 0 0 1 70.5,64" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.2" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M61.3,67A4.5,4.5 0 0 1 67.7,67" />
+    <path android:fillColor="#FFFFFF" android:pathData="M64.5,68.6A1.8,1.8 0 1 1 64.49,68.6Z" />
+</vector>

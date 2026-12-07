@@ -1,0 +1,10 @@
+name: virtualspace-privacy
+services:
+  privacy-policy:
+    image: nginx:alpine
+    container_name: virtualspace-privacy-policy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8120:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
