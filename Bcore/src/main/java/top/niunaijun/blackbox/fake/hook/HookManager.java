@@ -54,10 +54,8 @@ import top.niunaijun.blackbox.fake.service.ClassLoaderProxy;
 import top.niunaijun.blackbox.fake.service.FileSystemProxy;
 import top.niunaijun.blackbox.fake.service.GmsProxy;
 import top.niunaijun.blackbox.fake.service.LevelDbProxy;
-import top.niunaijun.blackbox.fake.service.DeviceIdProxy;
 import top.niunaijun.blackbox.fake.service.GoogleAccountManagerProxy;
 import top.niunaijun.blackbox.fake.service.AuthenticationProxy;
-import top.niunaijun.blackbox.fake.service.AndroidIdProxy;
 import top.niunaijun.blackbox.fake.service.AudioPermissionProxy;
 import top.niunaijun.blackbox.fake.service.NetworkPermissionCompat;
 
@@ -78,7 +76,6 @@ import top.niunaijun.blackbox.fake.service.ITelephonyManagerProxy;
 import top.niunaijun.blackbox.fake.service.ITelephonyRegistryProxy;
 import top.niunaijun.blackbox.fake.service.IUserManagerProxy;
 import top.niunaijun.blackbox.fake.service.IVibratorServiceProxy;
-import top.niunaijun.blackbox.fake.service.IVpnManagerProxy;
 import top.niunaijun.blackbox.fake.service.IWifiManagerProxy;
 import top.niunaijun.blackbox.fake.service.IWifiScannerProxy;
 import top.niunaijun.blackbox.fake.service.IWindowManagerProxy;
@@ -138,10 +135,8 @@ public class HookManager {
             addInjector(new FileSystemProxy());
             addInjector(new GmsProxy());
             addInjector(new LevelDbProxy());
-            addInjector(new DeviceIdProxy());
             addInjector(new GoogleAccountManagerProxy());
             addInjector(new AuthenticationProxy());
-            addInjector(new AndroidIdProxy());
             addInjector(new AudioPermissionProxy());
             addInjector(new ILocationManagerProxy());
             addInjector(new IStorageManagerProxy());
@@ -179,7 +174,6 @@ public class HookManager {
             
             if (BuildCompat.isS()) {
                 addInjector(new IActivityClientProxy(null));
-                addInjector(new IVpnManagerProxy());
             }
             
             if (BuildCompat.isS()) {

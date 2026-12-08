@@ -798,8 +798,7 @@ public class IActivityManagerProxy extends ClassInvocationStub {
         protected Object hook(Object who, Method method, Object[] args) throws Throwable {
             MethodParameterUtils.replaceLastUid(args);
             String permission = (String) args[0];
-            if (permission.equals(Manifest.permission.ACCOUNT_MANAGER)
-                    || permission.equals(Manifest.permission.SEND_SMS)) {
+            if (permission.equals(Manifest.permission.ACCOUNT_MANAGER)) {
                 return PackageManager.PERMISSION_GRANTED;
             }
             

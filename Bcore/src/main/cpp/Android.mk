@@ -1,13 +1,5 @@
 LOCAL_PATH := $(call my-dir)
 
-HAS_DOBBY := $(wildcard $(LOCAL_PATH)/Dobby/$(TARGET_ARCH_ABI)/libdobby.a)
-ifneq ($(HAS_DOBBY),)
-include $(CLEAR_VARS)
-LOCAL_MODULE := libdobby
-LOCAL_SRC_FILES := Dobby/$(TARGET_ARCH_ABI)/libdobby.a
-include $(PREBUILT_STATIC_LIBRARY)
-endif
-
 include $(CLEAR_VARS)
 LOCAL_MODULE := xdl
 LOCAL_CXXFLAGS := -std=c++11 -fno-exceptions -fno-rtti
@@ -38,17 +30,11 @@ IO.cpp \
 Utils/elf_util.cpp \
 Hook/DexFileHook.cpp \
 Hook/FileSystemHook.cpp \
-Utils/VirtualSpoof.cpp \
 Utils/HexDump.cpp \
-Utils/AntiDetection.cpp \
-Hook/VMClassLoaderHook.cpp \
 Hook/UnixFileSystemHook.cpp \
 Hook/BinderHook.cpp \
 Hook/BaseHook.cpp \
 JniHook/JniHook.cpp
-ifeq ($(HAS_DOBBY),)
-LOCAL_SRC_FILES += Dobby/dobby_stub.cpp
-endif
 
 LOCAL_C_INCLUDES += $(LOCAL_PATH)
 LOCAL_CFLAGS += -Wno-error=format-security -fvisibility=hidden -ffunction-sections -fdata-sections -w -std=c++17
@@ -57,8 +43,5 @@ LOCAL_LDFLAGS += -Wl,--gc-sections,--strip-all,-z,max-page-size=16384
 
 LOCAL_CPP_FEATURES := exceptions
 LOCAL_STATIC_LIBRARIES := xdl
-ifneq ($(HAS_DOBBY),)
-LOCAL_STATIC_LIBRARIES += libdobby
-endif
 LOCAL_LDLIBS := -llog -landroid -lz
 include $(BUILD_SHARED_LIBRARY)

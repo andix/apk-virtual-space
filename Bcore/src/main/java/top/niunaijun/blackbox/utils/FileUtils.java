@@ -88,34 +88,15 @@ public class FileUtils {
 
     
     public static void chmod(String path, int mode) throws Exception {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            try {
-                Os.chmod(path, mode);
-                return;
-            } catch (Exception e) {
-                
-            }
-        }
-
-        File file = new File(path);
-        String cmd = "chmod ";
-        if (file.isDirectory()) {
-            cmd += " -R ";
-        }
-        String cmode = String.format("%o", mode);
-        Runtime.getRuntime().exec(cmd + cmode + " " + path).waitFor();
+        Os.chmod(path, mode);
     }
 
     public static void createSymlink(String oldPath, String newPath) throws Exception {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            try {
-                Os.link(oldPath, newPath);
-                return;
-            } catch (Throwable e) {
-                
-            }
+        try {
+            Os.link(oldPath, newPath);
+        } catch (Exception e) {
+            Os.symlink(oldPath, newPath);
         }
-        Runtime.getRuntime().exec("ln -s " + oldPath + " " + newPath).waitFor();
     }
 
     public static boolean isSymlink(File file) throws IOException {
